@@ -1,0 +1,532 @@
+:root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-synthesis:none;color:#f5f8fd;background:#0b1a2b}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#0b1a2b;font-size:15px}main{min-height:100vh;display:grid;place-items:center;padding:36px 18px;background:radial-gradient(ellipse at 18% 0%,#215277 0%,transparent 58%),radial-gradient(ellipse at 96% 58%,#123964 0%,transparent 55%),linear-gradient(145deg,#0b1b2d,#091526)}.wrap{width:min(100%,480px)}header{text-align:center;margin-bottom:30px}header .brand-logo{display:block;width:158px;height:158px;object-fit:contain;margin:0 auto 20px;border-radius:24px;box-shadow:0 12px 38px #0007}header h1{font-size:clamp(29px,6vw,37px);line-height:1.15;letter-spacing:.25px;margin:0;font-weight:800}header p{font-size:15px;color:#afc2d4;line-height:1.5;margin:14px 0 0}.card{border:1px solid #4b6c86;border-radius:20px;background:linear-gradient(135deg,#1a3148dd,#15293eee);padding:32px 30px 27px;box-shadow:0 16px 48px #020b1860}h2{font-size:27px;line-height:1.2;margin:0 0 10px}.note{color:#b6c5d6;font-size:14px;line-height:1.6;margin:0 0 25px}label{font-size:14px;font-weight:650;display:block;margin:20px 0 9px}.input-wrap{display:flex;align-items:center;background:#0b1d30;border:1px solid #536e86;border-radius:11px;height:51px;overflow:hidden;transition:border-color .15s}.input-wrap:focus-within{border-color:#58c9dd;box-shadow:0 0 0 3px #51bfce22}.field-icon{width:43px;flex-shrink:0;text-align:center;color:#a9cadb;font-size:19px;line-height:1}.input-wrap input{font:inherit;color:#f7fbff;background:none;border:0;outline:0;padding:0 12px 0 3px;width:100%;min-width:0;height:100%}.input-wrap input::placeholder{color:#889eaf}.toggle-password{border:0;border-left:1px solid #304b65;background:transparent;color:#70d8e9;height:72%;margin-right:4px;padding:0 13px;white-space:nowrap;font-weight:650;cursor:pointer;font:inherit}.toggle-password:hover{color:white}.submit{border:0;border-radius:11px;background:linear-gradient(120deg,#08aab5,#0f91ae);color:white;font-size:16px;font-weight:750;width:100%;min-height:52px;padding:12px;margin-top:30px;cursor:pointer;box-shadow:0 9px 24px #001b284d}.submit span{font-size:23px;vertical-align:-1px;margin-left:10px}.submit:hover{filter:brightness(1.1)}button:disabled{opacity:.6;cursor:wait}#msg{min-height:22px;font-size:13px;color:#ffcc80;line-height:1.5;margin:14px 0 0}footer{text-align:center;color:#a2b8ce;margin:25px 0 6px;font-size:13px;letter-spacing:.2px}.card>button:not(.submit){border:0;border-radius:10px;padding:12px 20px;background:#109bab;color:white;font-weight:700;cursor:pointer}@media(max-width:480px){main{padding:18px 14px}.wrap{width:100%}header{margin-bottom:22px}header .brand-logo{width:128px;height:128px;margin-bottom:15px}header h1{font-size:28px}header p{font-size:13px}.card{padding:24px 20px;border-radius:17px}h2{font-size:24px}.note{font-size:13px}.toggle-password{padding:0 9px;font-size:13px}footer{margin-top:20px}}
+.register-link,.back-login{display:block;margin:10px auto 0;border:0;background:transparent;color:#75dce9;cursor:pointer;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px}.register-link:hover,.back-login:hover{color:#fff}#register-message{color:#c0e2ec;font-size:13px;line-height:1.5;margin-top:12px}.back-login{margin-top:17px}
+
+
+/* GASPOS WORKSPACE — unified dark interface, intentionally separate from login */
+.app-shell{--surface:#182532;--surface-2:#1d2d3b;--line:#304250;--muted:#94a7b5;--accent:#36b6b8;--ink:#e8eef2;display:flex;min-height:100dvh;width:100%;overflow-x:hidden;background:#101a24;color:var(--ink);font:400 13px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.app-shell button,.app-shell input{font:inherit}
+.app-shell button{cursor:pointer}
+.app-shell button:focus-visible,.app-shell input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app-main{width:100%;min-width:0;display:flex;flex-direction:column}
+.app-topbar{height:60px;flex-shrink:0;display:flex;align-items:center;gap:12px;padding:0 28px;border-bottom:1px solid var(--line);background:#152330}
+.menu-toggle{height:38px;width:38px;display:grid;place-items:center;padding:0;border:1px solid transparent;border-radius:9px;background:transparent;color:#cedce5;font-size:23px;line-height:1}
+.menu-toggle:hover{background:#213341;border-color:var(--line)}
+.topbar-mark{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.topbar-mark img{width:29px;height:29px;object-fit:cover;border-radius:7px}
+.topbar-mark strong{font-size:14px;font-weight:700;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;letter-spacing:.1px}
+.role-chip{padding:5px 10px;border:1px solid #34636a;border-radius:7px;background:#1b3a41;color:#83d7d1;font-size:10px;font-weight:700;letter-spacing:.5px}
+.app-content{width:min(100%,1080px);min-width:0;flex:1;margin:0 auto;padding:30px 32px 44px}
+.app-heading{margin:0 0 24px}
+.app-heading p{margin:0 0 8px;color:#63c6c5;font-size:10px;letter-spacing:1.4px;font-weight:700}
+.app-heading h1{margin:0 0 7px;font-size:23px;line-height:1.3;letter-spacing:-.35px;font-weight:700}
+.app-heading>span{color:var(--muted);font-size:12px}
+.app-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0}
+.app-kpi{min-width:0;min-height:106px;padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:11px}
+.app-kpi small{display:block;font-size:11px;color:var(--muted)}
+.app-kpi strong{display:block;margin-top:9px;font-size:25px;line-height:1.2;font-weight:700;color:#f2f8fa}
+.app-section-label{font-size:14px;font-weight:700;margin:26px 0 13px}
+.app-menu-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.app-menu-tile{min-width:0;min-height:124px;display:flex;flex-direction:column;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);text-align:left;transition:background .15s,border-color .15s}
+.app-menu-tile:hover{background:#203240;border-color:#477181}
+.app-menu-icon{display:grid;place-items:center;width:37px;height:37px;border-radius:9px;background:#203c45;color:#75d3cc;font-size:21px;margin-bottom:12px}
+.app-menu-tile strong{font-size:12px;font-weight:700;line-height:1.35}
+.app-menu-tile small{color:var(--muted);font-size:10px;margin-top:4px}
+.app-disclaimer{color:var(--muted);font-size:11px;line-height:1.6;margin-top:24px}
+.app-data-panel{padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.app-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.app-panel-head h2{margin:0;font-size:14px;line-height:1.4;font-weight:700}
+.app-panel-head span{color:var(--muted);font-size:11px}
+.app-records{color:var(--ink)}
+.app-record{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;border-bottom:1px solid var(--line);padding:15px 0}
+.app-record:last-child{border-bottom:0}
+.app-record small{display:block;font-size:10px;color:var(--muted);text-transform:capitalize;margin-bottom:5px}
+.app-record strong{font-size:12px;font-weight:600;overflow-wrap:anywhere}
+.app-empty{padding:35px 10px;text-align:center;color:var(--muted);font-size:12px}
+.app-bottom-nav{display:none!important}
+.back-to-home{display:inline-flex;align-items:center;justify-content:center;min-height:35px;padding:6px 0;margin:0 0 18px;background:none;border:0;color:#80d0cd;font-size:12px;font-weight:600}
+.back-to-home:hover{color:white}
+.sidebar-backdrop{position:fixed;inset:0;z-index:79;background:#020811b0;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.app-sidebar{position:fixed;top:0;bottom:0;left:0;z-index:80;display:flex;flex-direction:column;width:min(275px,85vw);padding:19px 14px;background:#152331;border-right:1px solid var(--line);box-shadow:15px 0 35px #0005;overflow-y:auto;overscroll-behavior:contain;transform:translateX(-105%);transition:transform .2s}
+.sidebar-open .app-sidebar{transform:translateX(0)}
+.sidebar-open .sidebar-backdrop{opacity:1;visibility:visible}
+.app-brand{display:flex;align-items:center;gap:10px;padding:3px 9px 22px}
+.app-brand img{height:38px;width:38px;border-radius:9px;object-fit:cover}
+.app-brand strong{display:block;font-size:16px;font-weight:700}
+.app-brand small{display:block;color:#6ac8c5;font-size:9px;letter-spacing:2px}
+.app-nav-title{margin:9px 11px 12px;color:#8298a9;font-size:10px;letter-spacing:1.3px}
+.app-sidebar nav{display:grid;gap:3px}
+.app-side-link{display:flex;align-items:center;gap:12px;padding:11px 12px;border:0;border-radius:8px;background:none;color:#b5c5d0;text-align:left;font-size:12px}
+.app-side-link span{width:21px;text-align:center;color:#8eacb8;font-size:17px}
+.app-side-link.active,.app-side-link:hover{background:#233b48;color:white}
+.side-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding:18px 9px 3px}
+.logout-btn,.app-signout{padding:9px 12px;border:1px solid #415663;border-radius:8px;background:transparent;color:#d5e0e6;font-size:12px}
+.app-signout{display:block;margin:20px auto}
+.product-add,.product-save{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:9px 15px;background:#139c9f;border:1px solid #139c9f;border-radius:8px;color:#fff;font-size:12px;font-weight:700}
+.product-add:hover,.product-save:hover{background:#18abad}
+.product-search{display:flex;align-items:center;gap:12px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+.product-search input{width:100%;min-width:0;flex:1;height:40px;padding:0 12px;background:#111f2b;border:1px solid #405461;border-radius:8px;color:#edf3f6;font-size:12px}
+.product-search span{flex-shrink:0;color:var(--muted);font-size:11px}
+.product-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:65px;padding:12px 0;border-bottom:1px solid var(--line)}
+.product-row:last-child{border-bottom:0}
+.product-detail{display:flex;align-items:center;gap:12px;min-width:0}
+.product-symbol{display:grid;place-items:center;flex-shrink:0;width:35px;height:35px;border-radius:8px;background:#213d43;color:#87cfc8;font-size:18px}
+.product-detail strong{display:block;font-size:12px;font-weight:650;overflow-wrap:anywhere}
+.product-detail small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.product-edit{flex-shrink:0;min-height:33px;padding:6px 12px;background:#243744;color:#dce8ed;border:1px solid #425a68;border-radius:7px;font-size:11px}
+.product-edit:hover{background:#304957}
+.product-edit[hidden]{display:none}
+.product-modal-overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#020912c4;padding:16px}
+.product-modal{width:min(100%,430px);max-height:calc(100dvh - 32px);overflow:auto;padding:24px;background:#192a38;border:1px solid #476173;border-radius:13px;box-shadow:0 25px 70px #0009}
+.product-modal h2{margin:0 0 7px;font-size:17px;font-weight:700}
+.product-modal .note{margin:0 0 15px;color:#9fb2c0;font-size:12px;line-height:1.55}
+.product-modal label{display:block;margin:14px 0 6px;font-size:12px;font-weight:600}
+.product-modal input{display:block;width:100%;height:42px;padding:0 12px;border:1px solid #486073;border-radius:8px;background:#0e1e2b;color:#eaf4f7;font-size:12px}
+.product-modal input[readonly]{background:#213341;color:#a4b7c3;border-style:dashed}
+.product-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.product-actions button{min-height:38px;padding:8px 18px;border-radius:8px;font-size:12px;font-weight:650}
+.product-actions button[type=button]{background:transparent;color:#d8e2e8;border:1px solid #526d7c}
+.product-error{min-height:18px;margin:10px 0 0;color:#ffbb91;font-size:11px}
+@media(max-width:900px){.app-menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.app-content{padding:24px 20px 40px}}
+@media(max-width:650px){.app-topbar{height:54px;padding:0 14px;gap:8px}.menu-toggle{height:36px;width:36px}.topbar-mark strong{font-size:12px}.topbar-mark img{height:26px;width:26px}.role-chip{font-size:9px;padding:5px 7px}.app-content{padding:20px 14px calc(30px + env(safe-area-inset-bottom))}.app-heading{margin-bottom:20px}.app-heading h1{font-size:20px}.app-kpis{gap:8px;margin:18px 0}.app-kpi{padding:13px 10px;min-height:91px}.app-kpi small{font-size:10px}.app-kpi strong{font-size:21px}.app-section-label{margin:20px 0 12px}.app-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.app-menu-tile{padding:13px;min-height:116px}.app-menu-icon{height:34px;width:34px;font-size:18px;margin-bottom:10px}.app-data-panel{padding:15px 13px}.app-panel-head{margin-bottom:15px}.app-record{grid-template-columns:repeat(2,minmax(0,1fr))}.product-search{gap:8px}.product-search span{font-size:10px}.product-modal-overlay{align-items:end;padding:0}.product-modal{max-height:92dvh;width:100%;border-radius:15px 15px 0 0;padding:22px 18px max(20px,env(safe-area-inset-bottom))}}
+@media(max-width:345px){.app-content{padding-left:10px;padding-right:10px}.app-kpi{padding:11px 7px}.app-kpi strong{font-size:19px}.app-menu-tile{padding:11px}.product-search{flex-wrap:wrap}.product-search span{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){.app-shell *{transition:none!important}}
+
+
+
+/* BMS-inspired Master Tabung Gas table layout */
+.app-shell .product-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.app-shell .product-toolbar h2{margin:0;font-size:14px;font-weight:700;line-height:1.4}
+.app-shell .product-toolbar .product-add{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:auto;min-width:95px;max-width:max-content;padding:8px 14px;min-height:37px;white-space:nowrap}
+.app-shell .product-search{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.app-shell .product-search input{flex:1;min-width:0;width:100%;height:39px}
+.app-shell .product-table-wrap{width:100%;overflow-x:auto}
+.app-shell .product-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}
+.app-shell .product-table th,.app-shell .product-table td{padding:13px 12px;text-align:left;vertical-align:middle;border-bottom:1px solid #304250}
+.app-shell .product-table th{font-size:11px;color:#9fc2ce;font-weight:700;letter-spacing:.15px}
+.app-shell .product-table th:first-child{width:120px}
+.app-shell .product-table th:last-child{width:92px;text-align:center}
+.app-shell .product-table .product-code-cell{color:#81d4d0;font-weight:700;white-space:nowrap}
+.app-shell .product-table .product-name-cell{font-weight:600;color:#e9f1f6;overflow-wrap:anywhere}
+.app-shell .product-table .product-action-cell{text-align:center}
+.app-shell .product-table .product-action{display:inline-flex;align-items:center;justify-content:center;width:auto!important;min-width:60px!important;max-width:max-content!important;min-height:32px;padding:6px 12px;margin:0;border-radius:7px;background:#284456;color:#e2f0f4;border:1px solid #456579;font-size:11px}
+.app-shell .product-table .product-empty{text-align:center;color:#94a7b5;font-weight:400;padding:26px}
+@media(max-width:650px){.app-shell .product-table th,.app-shell .product-table td{padding:11px 7px}.app-shell .product-table th:first-child{width:85px}.app-shell .product-table th:last-child{width:65px}.app-shell .product-table .product-action{min-width:49px!important;padding:6px 8px}.app-shell .product-search{gap:8px}}
+
+/* Supplier master — same compact BMS-like table system */
+.supplier-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.supplier-toolbar h2{margin:0;font-size:14px;font-weight:700}.supplier-add{flex:0 0 auto;min-height:37px;width:auto;padding:8px 14px;border:0;border-radius:8px;background:#139c9f;color:#fff;font-weight:700;font-size:12px}.supplier-search{display:flex;gap:12px;align-items:center;padding-bottom:15px;border-bottom:1px solid #304250}.supplier-search input{width:100%;min-width:0;flex:1;height:39px;padding:0 12px;border:1px solid #405461;border-radius:8px;color:#edf3f6;background:#111f2b;font-size:12px}.supplier-search span{flex:0 0 auto;color:#94a7b5;font-size:11px}.supplier-table-wrap{width:100%;overflow-x:auto}.supplier-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}.supplier-table th,.supplier-table td{padding:13px 12px;vertical-align:middle;text-align:left;border-bottom:1px solid #304250;overflow-wrap:anywhere}.supplier-table th{color:#9fc2ce;font-size:11px;font-weight:700}.supplier-table th:first-child{width:32%}.supplier-table th:nth-child(2){width:20%}.supplier-table th:last-child{width:78px;text-align:center}.supplier-name{font-weight:700;color:#e9f1f6}.supplier-address{color:#b6c6d0}.supplier-action-cell{text-align:center}.supplier-edit{display:inline-flex;width:auto;min-width:54px;justify-content:center;padding:6px 10px;border:1px solid #456579;border-radius:7px;background:#284456;color:#e2f0f4;font-size:11px}.supplier-empty{text-align:center!important;padding:26px!important;color:#94a7b5}.supplier-overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:#020912c4}.supplier-dialog{width:min(100%,450px);max-height:calc(100dvh - 32px);overflow:auto;padding:24px;background:#192a38;border:1px solid #476173;border-radius:13px;box-shadow:0 25px 70px #0009}.supplier-dialog h2{margin:0 0 7px;font-size:17px;font-weight:700}.supplier-dialog>p{margin:0 0 16px;color:#9fb2c0;font-size:12px}.supplier-dialog form{display:block}.supplier-dialog label{display:block;margin:13px 0 6px;font-size:12px;font-weight:600}.supplier-dialog label span{color:#66cdcc}.supplier-dialog input,.supplier-dialog textarea{display:block;width:100%;padding:11px 12px;border:1px solid #486073;border-radius:8px;background:#0e1e2b;color:#eaf4f7;font:inherit;font-size:12px}.supplier-dialog input{height:42px}.supplier-dialog textarea{resize:vertical}.supplier-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:17px}.supplier-actions button{width:auto;min-height:38px;padding:8px 17px;border-radius:8px;font-size:12px;font-weight:700}.supplier-actions button[type=button]{border:1px solid #526d7c;background:transparent;color:#d8e2e8}.supplier-actions button[type=submit]{border:0;background:#139c9f;color:white}.supplier-actions button:disabled{opacity:.6}#supplier-message{min-height:18px;margin:9px 0 0;color:#ffbb91;font-size:11px}@media(max-width:650px){.supplier-table th,.supplier-table td{padding:11px 7px}.supplier-table th:first-child{width:38%}.supplier-table th:nth-child(2){width:25%}.supplier-table th:nth-child(3),.supplier-table td:nth-child(3){display:none}.supplier-table th:last-child{width:60px}.supplier-edit{min-width:48px;padding:6px}.supplier-overlay{align-items:end;padding:0}.supplier-dialog{width:100%;max-height:92dvh;border-radius:15px 15px 0 0;padding:22px 18px max(20px,env(safe-area-inset-bottom))}}
+
+/* Customer master — same compact BMS-like table system */
+.customer-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.customer-toolbar h2{margin:0;font-size:14px;font-weight:700}.customer-add{flex:0 0 auto;min-height:37px;width:auto;padding:8px 14px;border:0;border-radius:8px;background:#139c9f;color:#fff;font-weight:700;font-size:12px}.customer-search{display:flex;gap:12px;align-items:center;padding-bottom:15px;border-bottom:1px solid #304250}.customer-search input{width:100%;min-width:0;flex:1;height:39px;padding:0 12px;border:1px solid #405461;border-radius:8px;color:#edf3f6;background:#111f2b;font-size:12px}.customer-search span{flex:0 0 auto;color:#94a7b5;font-size:11px}.customer-table-wrap{width:100%;overflow-x:auto}.customer-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}.customer-table th,.customer-table td{padding:13px 12px;vertical-align:middle;text-align:left;border-bottom:1px solid #304250;overflow-wrap:anywhere}.customer-table th{color:#9fc2ce;font-size:11px;font-weight:700}.customer-table th:first-child{width:32%}.customer-table th:nth-child(2){width:20%}.customer-table th:last-child{width:78px;text-align:center}.customer-name{font-weight:700;color:#e9f1f6}.customer-address{color:#b6c6d0}.customer-action-cell{text-align:center}.customer-edit{display:inline-flex;width:auto;min-width:54px;justify-content:center;padding:6px 10px;border:1px solid #456579;border-radius:7px;background:#284456;color:#e2f0f4;font-size:11px}.customer-empty{text-align:center!important;padding:26px!important;color:#94a7b5}.customer-overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:#020912c4}.customer-dialog{width:min(100%,450px);max-height:calc(100dvh - 32px);overflow:auto;padding:24px;background:#192a38;border:1px solid #476173;border-radius:13px;box-shadow:0 25px 70px #0009}.customer-dialog h2{margin:0 0 7px;font-size:17px;font-weight:700}.customer-dialog>p{margin:0 0 16px;color:#9fb2c0;font-size:12px}.customer-dialog form{display:block}.customer-dialog label{display:block;margin:13px 0 6px;font-size:12px;font-weight:600}.customer-dialog label span{color:#66cdcc}.customer-dialog input,.customer-dialog textarea{display:block;width:100%;padding:11px 12px;border:1px solid #486073;border-radius:8px;background:#0e1e2b;color:#eaf4f7;font:inherit;font-size:12px}.customer-dialog input{height:42px}.customer-dialog textarea{resize:vertical}.customer-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:17px}.customer-actions button{width:auto;min-height:38px;padding:8px 17px;border-radius:8px;font-size:12px;font-weight:700}.customer-actions button[type=button]{border:1px solid #526d7c;background:transparent;color:#d8e2e8}.customer-actions button[type=submit]{border:0;background:#139c9f;color:white}.customer-actions button:disabled{opacity:.6}#customer-message{min-height:18px;margin:9px 0 0;color:#ffbb91;font-size:11px}@media(max-width:650px){.customer-table th,.customer-table td{padding:11px 7px}.customer-table th:first-child{width:38%}.customer-table th:nth-child(2){width:25%}.customer-table th:nth-child(3),.customer-table td:nth-child(3){display:none}.customer-table th:last-child{width:60px}.customer-edit{min-width:48px;padding:6px}.customer-overlay{align-items:end;padding:0}.customer-dialog{width:100%;max-height:92dvh;border-radius:15px 15px 0 0;padding:22px 18px max(20px,env(safe-area-inset-bottom))}}
+
+/* Grouped master navigation */
+.app-nav-group{margin:7px 0 12px;padding:7px 0 8px;border-top:1px solid #314655;border-bottom:1px solid #314655}.app-nav-group-title{padding:8px 12px;color:#70cdc9;font-size:12px;font-weight:750}.app-nav-child{padding-left:24px!important;font-size:12px!important}.app-nav-child span{font-size:15px!important}
+
+
+/* Transaksi: precise BMS-inspired layout, isolated from global form rules */
+.app-shell .trade-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;margin:0 0 16px}
+.app-shell .trade-toolbar h2{margin:0;font-size:14px;line-height:1.4;font-weight:700}
+.app-shell .trade-toolbar .trade-add{display:inline-flex;align-items:center;justify-content:center;justify-self:end;flex:none;width:auto;min-width:118px;max-width:max-content;min-height:38px;padding:8px 13px;border:0;border-radius:8px;background:#129da0;color:#fff;font-size:12px;font-weight:700;white-space:nowrap}
+.app-shell .trade-table{width:100%;table-layout:auto;border-collapse:collapse;font-size:12px}
+.app-shell .trade-table th,.app-shell .trade-table td{padding:12px 10px;text-align:left;white-space:normal;overflow-wrap:anywhere;border-bottom:1px solid #304250}
+.app-shell .trade-table th{font-size:11px;color:#a1becb;font-weight:700}
+.app-shell .trade-table th:first-child{width:33%}
+.app-shell .trade-table th:nth-child(2){width:29%}
+.app-shell .trade-table th:nth-child(3){width:16%}
+.app-shell .trade-table th:last-child{width:22%;text-align:left}
+.app-shell .trade-total{text-align:right;color:#a9bdc9;margin-top:12px;font-size:11px}
+.trade-overlay{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:18px;background:#030a11cf}
+.trade-dialog{width:min(100%,570px);max-height:calc(100dvh - 36px);overflow:auto;overscroll-behavior:contain;padding:24px;background:#192a38;border:1px solid #476173;border-radius:14px;box-shadow:0 20px 75px #0009}
+.trade-dialog h2{margin:0 0 6px;font-size:18px;font-weight:700}
+.trade-dialog>p{margin:0 0 18px;font-size:12px;color:#a8bac7}
+.app-shell .trade-dialog form{display:block;width:100%;max-width:none;min-width:0}
+.app-shell .trade-dialog form>label{display:block;width:100%;margin:15px 0 7px;font-size:12px;font-weight:650;color:#d5e4eb}
+.app-shell .trade-dialog select,.app-shell .trade-dialog input,.app-shell .trade-dialog textarea{display:block;width:100%;max-width:100%;min-width:0;height:41px;padding:9px 11px;border:1px solid #476273;border-radius:8px;background:#0d1e2c;color:#eaf2f6;font-size:12px}
+.app-shell .trade-dialog textarea{height:auto;min-height:65px;resize:vertical}
+.app-shell .trade-item{display:grid;grid-template-columns:minmax(0,1fr) 100px 36px;align-items:center;gap:9px;margin-bottom:9px;width:100%}
+.app-shell .trade-item .trade-product{min-width:0;width:100%}
+.app-shell .trade-item .trade-qty{min-width:0;width:100%;text-align:center}
+.app-shell .trade-dialog form .trade-remove{display:grid;place-items:center;justify-self:end;align-self:center;min-width:36px;width:36px;max-width:36px;height:41px;margin:0;padding:0;border:1px solid #4b6375;border-radius:8px;background:#2a4050;color:#fff;font-size:20px}
+.app-shell .trade-dialog form .trade-item-add{display:inline-flex;justify-content:center;align-items:center;width:auto;min-width:125px;max-width:max-content;min-height:36px;margin:3px 0 2px;padding:8px 12px;border:1px solid #496676;border-radius:8px;background:#284554;color:#e8f0f3;font-size:11px;font-weight:650}
+.app-shell .trade-error{min-height:16px;margin-top:12px;font-size:11px;color:#ffbe96}
+.app-shell .trade-actions{display:flex;flex-direction:row;justify-content:flex-end;align-items:center;gap:10px;margin:14px 0 0}
+.app-shell .trade-actions button{display:inline-flex;flex:none;align-items:center;justify-content:center;width:auto;min-width:92px;max-width:max-content;min-height:39px;margin:0;padding:9px 16px;border-radius:8px;font-size:12px;font-weight:700;white-space:nowrap}
+.app-shell .trade-actions button[type=button]{border:1px solid #526d7c;background:transparent;color:#dce7ec}
+.app-shell .trade-actions button[type=submit]{border:0;background:#139c9f;color:#fff}
+@media(max-width:650px){
+ .app-shell .trade-toolbar{gap:9px}
+ .app-shell .trade-toolbar h2{font-size:13px}
+ .app-shell .trade-toolbar .trade-add{min-width:102px;padding:8px 10px;font-size:11px}
+ .app-shell .trade-table th,.app-shell .trade-table td{padding:10px 6px;font-size:10px}
+ .app-shell .trade-table th:first-child{width:35%}
+ .app-shell .trade-table th:nth-child(2){width:28%}
+ .trade-overlay{align-items:end;padding:0}
+ .trade-dialog{width:100%;max-width:none;max-height:92dvh;padding:20px 16px max(20px,env(safe-area-inset-bottom));border-radius:16px 16px 0 0}
+ .app-shell .trade-item{grid-template-columns:minmax(0,1fr) 69px 33px;gap:6px}
+ .app-shell .trade-dialog form .trade-remove{width:33px;min-width:33px;max-width:33px}
+ .app-shell .trade-actions button{min-width:85px}
+}
+
+/* Trade form final alignment: labels, even-height inputs, compact actions */
+.app-shell .trade-dialog{padding-bottom:20px}
+.app-shell .trade-dialog>p{margin-bottom:13px}
+.app-shell .trade-dialog form>label{margin-top:12px;margin-bottom:6px}
+.app-shell .trade-item-head{display:grid;grid-template-columns:minmax(0,1fr) 88px 35px;gap:7px;margin:0 0 6px;color:#9eb6c4;font-size:10px;font-weight:650}
+.app-shell .trade-item-head span:nth-child(2),.app-shell .trade-item-head span:nth-child(3){text-align:center}
+.app-shell .trade-item,.app-shell .trade-item-head{grid-template-columns:minmax(0,1fr) 88px 35px;gap:7px}
+.app-shell .trade-item{align-items:center;margin-bottom:7px}
+.app-shell .trade-dialog form .trade-remove{height:41px;min-height:41px}
+.app-shell .trade-dialog form .trade-remove:disabled{opacity:.35;cursor:not-allowed}
+.app-shell .trade-dialog form .trade-item-add{margin-top:2px}
+.app-shell .trade-actions{border-top:1px solid #324859;padding-top:13px;margin-top:12px}
+@media(max-width:650px){.app-shell .trade-item,.app-shell .trade-item-head{grid-template-columns:minmax(0,1fr) 70px 34px;gap:6px}.app-shell .trade-dialog{padding-bottom:max(17px,env(safe-area-inset-bottom))}.app-shell .trade-item-head{font-size:10px}}
+
+/* Transaction pricing: aligned columns, horizontally scrollable on phones */
+.app-shell .trade-dialog{width:min(100%,760px)}
+.app-shell .trade-item-head,.app-shell .trade-item{grid-template-columns:minmax(160px,1fr) 75px 110px 125px 33px;gap:7px}
+.app-shell #trade-items{width:100%}
+.app-shell .trade-item-head{font-size:10px}
+.app-shell .trade-item-head span:nth-child(4){text-align:right}
+.app-shell .trade-item .trade-subtotal{display:flex;align-items:center;justify-content:flex-end;min-height:41px;color:#a5ddd3;font-weight:700;font-size:11px;white-space:nowrap}
+.app-shell .trade-grand-total{display:flex;justify-content:flex-end;gap:12px;margin:10px 0;padding:10px 0;border-top:1px solid #38515e;color:#acbfca;font-size:12px}
+.app-shell .trade-grand-total strong{color:#a5ece0}
+@media(max-width:650px){.app-shell .trade-dialog{width:100%}.app-shell .trade-item-head,.app-shell .trade-item{grid-template-columns:minmax(0,1fr) 53px 81px 92px 28px;gap:4px}.app-shell .trade-item-head{font-size:9px}.app-shell .trade-item .trade-subtotal{font-size:9px}.app-shell .trade-dialog .trade-item input,.app-shell .trade-dialog .trade-item select{padding:7px 5px;font-size:11px}.app-shell .trade-dialog form .trade-remove{width:28px;min-width:28px;max-width:28px;font-size:16px}}
+@media(max-width:420px){.app-shell .trade-item-head,.app-shell .trade-item{grid-template-columns:minmax(0,1fr) 48px 70px 72px 26px;gap:3px}.app-shell .trade-item .trade-subtotal{font-size:8px;white-space:normal;line-height:1.25}.app-shell .trade-dialog .trade-item input,.app-shell .trade-dialog .trade-item select{font-size:10px;padding:5px 3px}.app-shell .trade-dialog form .trade-remove{width:26px;min-width:26px;max-width:26px}}
+
+/* Controls for approved transactions and staff management */
+.app-shell .trade-table .trade-approve,.app-shell .user-toggle{display:inline-flex;align-items:center;justify-content:center;width:auto;max-width:max-content;min-height:31px;padding:6px 10px;border-radius:7px;border:1px solid #47787a;background:#19494a;color:#c9f7f2;font-size:11px;font-weight:650;white-space:nowrap}
+.app-shell .trade-table .trade-approve:hover,.app-shell .user-toggle:hover{background:#1d6668}
+.app-shell .trade-table .trade-approve:disabled,.app-shell .user-toggle:disabled{opacity:.5}
+.app-shell .user-id{color:#91c2ca;font-family:ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.3px}
+.app-shell .trade-dialog .trade-error{line-height:1.5}
+.app-shell .product-table-wrap{max-width:100%;overflow-x:auto}
+.app-shell .product-table th,.app-shell .product-table td{word-break:normal;overflow-wrap:anywhere}
+@media(max-width:650px){.app-shell .trade-table th:last-child{width:auto}.app-shell .trade-table .trade-approve{font-size:10px;padding:5px 7px}.app-shell .user-toggle{font-size:10px;padding:6px 8px}}
+
+/* Structured transaction rows with accessible fields; mobile uses two-row cards */
+.app-shell .trade-item-head,.app-shell .trade-item{grid-template-columns:minmax(160px,1fr) 75px 110px 125px 33px;gap:7px}
+.app-shell .trade-item .trade-line-field{display:block;min-width:0;margin:0;padding:0;font-size:inherit}
+.app-shell .trade-item .trade-line-field>span,.app-shell .trade-item .trade-line-subtotal>span{display:none}
+.app-shell .trade-item .trade-line-subtotal{min-width:0}
+.app-shell .trade-item .trade-line-subtotal .trade-subtotal{min-height:41px}
+@media(max-width:650px){
+ .app-shell .trade-item-head{display:none}
+ .app-shell .trade-item{display:grid;position:relative;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px 10px;align-items:end;padding:12px;border:1px solid #385263;border-radius:10px;background:#172c3b;margin-bottom:11px}
+ .app-shell .trade-item .trade-line-field>span,.app-shell .trade-item .trade-line-subtotal>span{display:block;color:#a8bfcd;font-size:10px;margin-bottom:5px;font-weight:650}
+ .app-shell .trade-item .trade-line-product{grid-column:1/-1;padding-right:35px}
+ .app-shell .trade-item .trade-line-quantity{grid-column:1}
+ .app-shell .trade-item .trade-line-price{grid-column:2}
+ .app-shell .trade-item .trade-line-subtotal{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #345061;padding-top:8px}
+ .app-shell .trade-item .trade-line-subtotal>span{margin:0}
+ .app-shell .trade-item .trade-line-subtotal .trade-subtotal{min-height:auto;font-size:12px;white-space:nowrap;color:#a5ece0}
+ .app-shell .trade-dialog form .trade-remove{position:absolute;top:30px;right:12px;height:39px;min-height:39px;width:31px;min-width:31px;max-width:31px;align-self:auto}
+ .app-shell .trade-dialog .trade-item input,.app-shell .trade-dialog .trade-item select{font-size:12px;padding:8px 10px;height:39px}
+ .app-shell .trade-grand-total{margin-top:12px}
+}
+
+/* Six-column trade rows: full + empty cylinders */
+.app-shell .trade-item-head,.app-shell .trade-item{grid-template-columns:minmax(150px,1fr) 63px 63px 96px 116px 33px;gap:7px}
+.app-shell .trade-item-head span:nth-child(4){text-align:center}
+.app-shell .trade-item-head span:nth-child(5){text-align:right}
+@media(max-width:650px){
+ .app-shell .trade-item{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px 10px}
+ .app-shell .trade-item .trade-line-product{grid-column:1/-1}
+ .app-shell .trade-item .trade-line-quantity{grid-column:1}
+ .app-shell .trade-item .trade-line-empty{grid-column:2}
+ .app-shell .trade-item .trade-line-price{grid-column:1/-1}
+ .app-shell .trade-item .trade-line-subtotal{grid-column:1/-1}
+}
+
+/* Finalized transaction review actions and financial KPI legibility */
+.app-shell .trade-actions-cell{white-space:normal;min-width:130px}
+.app-shell .trade-actions-cell>button{display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:48px;min-height:30px;padding:5px 8px;margin:2px 4px 2px 0;border-radius:7px;border:1px solid #496576;background:#284554;color:#e8f1f4;font-size:11px;font-weight:600;white-space:nowrap}
+.app-shell .trade-actions-cell>.trade-approve{background:#19494a;border-color:#47787a;color:#c9f7f2}
+.app-shell .trade-actions-cell>.trade-cancel-btn{background:#443037;border-color:#644852;color:#ffced0}
+.app-shell .trade-actions-cell>button:disabled{opacity:.55}
+.app-shell .trade-detail-note{padding-top:12px;color:#a8bcca;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.app-shell #finance-kpis .app-kpi strong{font-size:clamp(16px,1.7vw,23px);overflow-wrap:anywhere}
+.app-shell .stock-history{margin-top:16px}
+@media(max-width:650px){.app-shell #finance-kpis{grid-template-columns:1fr;gap:8px}.app-shell #finance-kpis .app-kpi{min-height:70px;padding:11px 14px}.app-shell #finance-kpis .app-kpi strong{font-size:20px;margin-top:5px}.app-shell .trade-actions-cell{min-width:105px}.app-shell .trade-actions-cell>button{min-width:45px;font-size:10px;padding:5px 6px}}
+
+/* Trade table: fixed column geometry, never split Tanggal into vertical letters */
+.app-shell .product-table-wrap:has(.trade-table){width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.app-shell table.trade-table{width:100%;min-width:760px;table-layout:fixed;border-collapse:collapse}
+.app-shell table.trade-table th,.app-shell table.trade-table td{box-sizing:border-box;white-space:normal;word-break:normal;overflow-wrap:normal;vertical-align:middle}
+.app-shell table.trade-table th:nth-child(1),.app-shell table.trade-table td:nth-child(1){width:29%;overflow-wrap:anywhere}
+.app-shell table.trade-table th:nth-child(2),.app-shell table.trade-table td:nth-child(2){width:21%;overflow-wrap:anywhere}
+.app-shell table.trade-table th:nth-child(3),.app-shell table.trade-table td:nth-child(3){width:12%;white-space:nowrap}
+.app-shell table.trade-table th:nth-child(4),.app-shell table.trade-table td:nth-child(4){width:15%;white-space:nowrap}
+.app-shell table.trade-table th:nth-child(5),.app-shell table.trade-table td:nth-child(5){width:23%;white-space:normal}
+.app-shell table.trade-table th:last-child{text-align:left}
+.app-shell table.trade-table .trade-actions-cell{min-width:0}
+@media(max-width:800px){.app-shell table.trade-table{min-width:700px}.app-shell table.trade-table th,.app-shell table.trade-table td{padding:11px 10px;font-size:11px}}
+
+/* Optional one-for-one cylinder exchange — explicit and mobile-friendly */
+.app-shell .trade-item{position:relative}
+.app-shell .trade-item .trade-exchange{grid-column:1 / -1;display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:2px 0 6px;padding:0;color:#bcd4dc;font-size:11px;font-weight:500;cursor:pointer}
+.app-shell .trade-item .trade-exchange input[type=checkbox]{display:block;flex:none;width:16px!important;height:16px!important;min-height:16px;max-width:16px;min-width:16px;padding:0;accent-color:#16a5a7;cursor:pointer}
+.app-shell .trade-item .trade-exchange>span{line-height:1.4}
+.app-shell .trade-item .trade-empty[readonly]{background:#213846;border-color:#43636a;color:#b9e5df}
+@media(max-width:650px){.app-shell .trade-item .trade-exchange{grid-column:1/-1;font-size:11px;margin:0 0 2px}}
+
+/* Purchase-specific inputs and acquisition type */
+.app-shell .purchase-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin:12px 0 3px}
+.app-shell .purchase-meta>label{display:block;min-width:0;margin:0;font-size:11px;font-weight:650;color:#b5cbd6}
+.app-shell .purchase-meta>label input{margin-top:6px;width:100%}
+.app-shell .trade-item .trade-mode-field{grid-column:1/-1;display:flex;align-items:center;gap:12px;min-width:0;margin:6px 0 0}
+.app-shell .trade-item .trade-mode-field>span{flex:none;color:#a9c5cd;font-size:11px;font-weight:650}
+.app-shell .trade-item .trade-mode-field select{min-width:0;flex:1;max-width:250px;font-size:12px}
+.app-shell .trade-item .trade-exchange:has(input:disabled){opacity:.5}
+@media(max-width:650px){.app-shell .purchase-meta{grid-template-columns:1fr}.app-shell .trade-item .trade-mode-field{display:block}.app-shell .trade-item .trade-mode-field>span{display:block;margin-bottom:5px}.app-shell .trade-item .trade-mode-field select{max-width:100%}}
+
+/* Purchase workflow: invoice, staged goods receipt, and action toolbar */
+.app-shell .purchase-toolbar-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;min-width:0}
+.app-shell .purchase-toolbar-actions .trade-secondary{display:inline-flex;width:auto;max-width:max-content;min-height:38px;align-items:center;justify-content:center;padding:8px 12px;border:1px solid #436778;border-radius:8px;background:#263f4d;color:#cde8e8;font-size:11px;font-weight:650;white-space:nowrap}
+.app-shell .receive-item{border:1px solid #354d5d;border-radius:10px;padding:12px;margin:10px 0;background:#152b3a}
+.app-shell .receive-item strong{display:block;font-size:12px}
+.app-shell .receive-item small{display:block;font-size:11px;color:#9db4c1;margin:4px 0 11px}
+.app-shell .receive-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.app-shell .receive-fields>label{display:block;min-width:0;margin:0;color:#b5ccd5;font-size:11px}
+.app-shell .receive-fields input{margin-top:5px;width:100%}
+@media(max-width:650px){.app-shell .trade-toolbar{align-items:start}.app-shell .purchase-toolbar-actions{gap:6px}.app-shell .purchase-toolbar-actions>button{font-size:10px!important;padding:7px 9px!important;min-height:35px!important}.app-shell .receive-fields{gap:8px}}
+
+/* Separate LPG refill and new-cylinder acquisition prices */
+.app-shell .trade-item:has(.trade-line-cylinder),.app-shell .trade-item-head:has(span:nth-child(7)){grid-template-columns:minmax(125px,1fr) 55px 55px 85px 85px 99px 30px;gap:6px}
+.app-shell .trade-item-head:has(span:nth-child(7)) span:nth-child(5){text-align:center}
+.app-shell .trade-item-head:has(span:nth-child(7)) span:nth-child(6){text-align:right}
+.app-shell .trade-item .trade-line-cylinder{min-width:0}
+.app-shell .trade-item .trade-cylinder-price[readonly]{background:#203644;border-style:dashed;color:#9eb7be}
+.app-shell .purchase-detail-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 13px;margin:12px 0 15px;color:#b9d0d9;font-size:11px}
+@media(max-width:750px){.app-shell .trade-item:has(.trade-line-cylinder){grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 10px}.app-shell .trade-item:has(.trade-line-cylinder) .trade-line-cylinder{grid-column:1/-1}.app-shell .trade-item-head:has(span:nth-child(7)){display:none}}
+@media(max-width:480px){.app-shell .purchase-detail-meta{grid-template-columns:1fr}}
+
+/* Sale workflows: visual consistency with purchase and delivery */
+.app-shell .trade-toolbar .purchase-toolbar-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.app-shell .trade-item .trade-line-cylinder{min-width:0}
+.app-shell .trade-item .trade-line-cylinder input[readonly]{background:#203644;border:1px dashed #45616d;color:#a5b6c1}
+.app-shell .trade-history-title{font-size:13px;color:#d9e7ec;margin:20px 0 10px}
+@media(max-width:750px){.app-shell .trade-item:has(.trade-line-cylinder){grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 10px}.app-shell .trade-item:has(.trade-line-cylinder) .trade-line-cylinder{grid-column:1/-1}.app-shell .trade-item:has(.trade-line-cylinder) .trade-line-cylinder>span{display:block;color:#a8bfcd;font-size:10px;margin-bottom:5px}.app-shell .trade-item-head:has(span:nth-child(7)){display:none}}
+
+/* Logistics request / Owner approval workflow */
+.app-shell .logistics-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 15px;padding-top:14px}
+.app-shell .logistics-form>label{display:flex;flex-direction:column;gap:6px;color:#bad0d9;font-size:12px;font-weight:650;min-width:0}
+.app-shell .logistics-form input,.app-shell .logistics-form select,.app-shell .logistics-form textarea{min-width:0;width:100%;border-radius:8px;border:1px solid #3d5668;background:#0e2231;color:#e6f5fa;padding:10px 12px;font:inherit}
+.app-shell .logistics-form>.trade-actions,.app-shell .logistics-form>.trade-error{grid-column:1/-1}
+.app-shell #log-rows td{vertical-align:middle}
+.app-shell #log-rows button{display:inline-block;width:auto;min-width:49px;margin:2px;padding:7px 9px;border-radius:7px;font-size:11px;border:1px solid #4c6774}
+.app-shell #log-rows .trade-approve{background:#185c55;color:#e0fff5}
+.app-shell #log-rows .trade-cancel-btn{background:#593038;color:#ffe6e6}
+.app-shell .log-reason{display:block;margin-top:5px;color:#e6b3a9;max-width:200px}
+@media(max-width:620px){.app-shell .logistics-form{grid-template-columns:1fr}.app-shell #log-rows td,.app-shell #log-rows th{white-space:nowrap}}
+
+
+/* Unified GASPOS control system — desktop and mobile, scoped to application only. */
+.app-shell{
+  --control-height:40px;
+  --control-border:#496474;
+  --control-bg:#102636;
+  --control-text:#ecf5f8;
+  --control-focus:#5db7b6;
+}
+.app-shell :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),select,textarea){
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  min-height:var(--control-height);
+  padding:9px 12px;
+  border:1px solid var(--control-border);
+  border-radius:8px;
+  background:var(--control-bg);
+  color:var(--control-text);
+  font-family:inherit;
+  font-size:13px;
+  line-height:1.45;
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+.app-shell :is(input,select,textarea)::placeholder{color:#91a9b7;opacity:1}
+.app-shell textarea{min-height:78px;resize:vertical}
+.app-shell :is(input,select,textarea):focus-visible{
+  outline:2px solid var(--control-focus);
+  outline-offset:1px;
+  border-color:var(--control-focus);
+}
+.app-shell :is(input,select,textarea):disabled{opacity:.58;cursor:not-allowed}
+.app-shell :is(input,textarea)[readonly]{background:#203746;color:#b8cbd2}
+.app-shell :is(label){overflow-wrap:break-word}
+.app-shell :is(.trade-dialog,.product-modal,.supplier-dialog,.customer-dialog) :is(input,select,textarea){width:100%;min-width:0}
+.app-shell :is(button:not(.menu-toggle):not(.app-side-link):not(.app-menu-tile):not(.logout-btn)){
+  box-sizing:border-box;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:36px;
+  padding:8px 12px;
+  border-radius:8px;
+  font-family:inherit;
+  font-size:12px;
+  font-weight:650;
+  line-height:1.25;
+  text-align:center;
+  cursor:pointer;
+  transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease;
+}
+.app-shell button:focus-visible{outline:2px solid var(--control-focus);outline-offset:2px}
+.app-shell button:disabled{cursor:not-allowed;opacity:.55}
+.app-shell :is(.trade-actions,.product-actions,.supplier-actions,.purchase-toolbar-actions){display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.app-shell :is(.trade-actions-cell,#log-rows,#trip-list,#user-rows) button{width:auto;min-height:34px;max-width:100%;white-space:normal}
+.app-shell :is(.trade-cancel-btn,.user-delete){border:1px solid #835761;background:#50323d;color:#ffe3e6}
+.app-shell :is(.trade-add,.trade-approve,.product-save){border:1px solid #478482;background:#175a59;color:#f0fffd}
+.app-shell :is(.trade-secondary,.trade-view,.user-edit,.user-toggle){border:1px solid #506c7e;background:#2b4555;color:#e7f3f8}
+@media(max-width:620px){
+  .app-shell{--control-height:42px}
+  .app-shell :is(.trade-toolbar,.purchase-toolbar-actions,.trade-actions){gap:8px}
+  .app-shell :is(.trade-actions-cell,#log-rows,#trip-list,#user-rows) button{min-height:36px}
+  .app-shell :is(.trade-dialog,.product-modal,.supplier-dialog,.customer-dialog){max-width:calc(100vw - 24px)}
+}
+
+
+/* Pengguna — spacious desktop table and legible mobile cards. */
+.app-shell .users-table-wrap{width:100%;max-width:100%;overflow-x:auto}
+.app-shell .users-table{width:100%;min-width:630px;table-layout:fixed;border-collapse:collapse}
+.app-shell .users-table th,.app-shell .users-table td{vertical-align:middle;text-align:left;padding:14px 12px;font-size:12px;line-height:1.45}
+.app-shell .users-table th:nth-child(1){width:33%}
+.app-shell .users-table th:nth-child(2){width:19%}
+.app-shell .users-table th:nth-child(3){width:14%}
+.app-shell .users-table th:nth-child(4){width:34%}
+.app-shell .users-table .user-id{font-family:inherit;font-size:12px;font-weight:650;letter-spacing:0;overflow-wrap:anywhere;word-break:normal}
+.app-shell .user-status{display:inline-flex;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:650;white-space:nowrap}
+.app-shell .user-status.is-active{background:#1b4543;color:#b5f0e0}
+.app-shell .user-status.is-inactive{background:#42373b;color:#f0c5c8}
+.app-shell .user-actions{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:6px}
+.app-shell .user-actions button{width:auto!important;max-width:none!important;min-width:62px!important;min-height:36px!important;padding:8px 10px!important;font-size:11px!important;line-height:1.2!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;border-radius:8px!important}
+.app-shell .user-actions .user-toggle{min-width:92px!important}
+.app-shell .user-owner-label{font-size:11px;color:#b0c6d1;white-space:nowrap}
+@media(max-width:700px){
+ .app-shell .users-table-wrap{overflow:visible}
+ .app-shell .users-table{display:block;min-width:0;width:100%}
+ .app-shell .users-table thead{display:none}
+ .app-shell .users-table tbody{display:grid;grid-template-columns:1fr;gap:12px}
+ .app-shell .users-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;row-gap:10px;padding:16px;background:#162c3a;border:1px solid #385464;border-radius:12px}
+ .app-shell .users-table tbody td{display:block;min-width:0;padding:0!important;border:0!important;text-align:left}
+ .app-shell .users-table tbody td::before{content:attr(data-label);display:block;color:#9cb8c6;font-size:10px;font-weight:650;margin-bottom:4px}
+ .app-shell .users-table tbody td.user-id{grid-column:1/-1;font-size:13px;overflow-wrap:anywhere}
+ .app-shell .users-table tbody td.user-id::before{margin-bottom:6px}
+ .app-shell .users-table tbody td:nth-child(2){grid-column:1}
+ .app-shell .users-table tbody td:nth-child(3){grid-column:2}
+ .app-shell .users-table tbody td.user-actions-cell{grid-column:1/-1;border-top:1px solid #365261!important;padding-top:12px!important}
+ .app-shell .user-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .app-shell .user-actions button{width:100%!important;min-width:0!important;padding:9px 6px!important}
+ .app-shell .user-actions .user-toggle{min-width:0!important}
+ .app-shell .users-table tbody tr:has(td[colspan]){display:block}
+ .app-shell .users-table tbody tr td[colspan]::before{display:none}
+}
+
+
+/* Consistent, accessible data-entry controls across GASPOS forms. */
+.app-shell :is(.trade-dialog,.supplier-dialog,.customer-dialog,.product-modal,.user-editor) *,
+.app-shell :is(.logistics-form,.purchase-meta,.receive-fields,.trade-item) *{box-sizing:border-box}
+.app-shell :is(.trade-dialog,.supplier-dialog,.customer-dialog,.product-modal) :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea){
+ min-width:0;max-width:100%;font-family:inherit;font-size:13px;line-height:1.4;border-radius:8px;
+}
+.app-shell .trade-dialog form .gaspos-password-row{
+ display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:stretch!important;gap:8px!important;
+ width:100%;min-width:0;margin:0;
+}
+.app-shell .trade-dialog form .gaspos-password-row #edit-password{
+ display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;min-height:42px!important;
+ height:42px!important;margin:0!important;padding:9px 12px!important;flex:initial!important;
+}
+.app-shell .trade-dialog form .gaspos-password-row #edit-show{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:76px!important;max-width:76px!important;min-width:76px!important;height:42px!important;
+ min-height:42px!important;margin:0!important;padding:8px 12px!important;
+ background:#284657!important;border:1px solid #557184!important;color:#e9f5f8!important;
+ font-size:12px!important;line-height:1.2!important;white-space:nowrap!important;
+}
+.app-shell :is(.trade-dialog,.supplier-dialog,.customer-dialog,.product-modal) :is(input,select,textarea):focus-visible{
+ outline:2px solid #5db7b6;outline-offset:1px;
+}
+.app-shell .trade-dialog form :is(.trade-actions,.product-actions,.supplier-actions,.customer-actions) button{
+ width:auto!important;min-width:88px;max-width:100%;min-height:38px;white-space:normal;
+}
+.app-shell .trade-dialog form label{overflow-wrap:anywhere}
+@media(max-width:650px){
+ .app-shell .trade-dialog form .gaspos-password-row{grid-template-columns:minmax(0,1fr) 76px!important}
+ .app-shell .trade-dialog form .trade-actions button{min-width:0;flex:1}
+}
+
+/* One consistent vertical entry form on desktop and phones. History tables stay tabular. */
+.app-shell form,
+.app-shell form.logistics-form,
+.app-shell .trade-dialog form,
+.app-shell .supplier-dialog form,
+.app-shell .customer-dialog form,
+.app-shell .product-modal form{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ grid-template-columns:minmax(0,1fr)!important;gap:12px!important;
+ width:100%;min-width:0;max-width:100%;
+}
+.app-shell form label,
+.app-shell form .trade-line-field,
+.app-shell form .trade-mode-field,
+.app-shell form .trade-exchange{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ grid-column:1/-1!important;gap:6px!important;width:100%!important;max-width:100%;margin:0!important;
+}
+.app-shell form label>span{display:block!important}
+.app-shell form :is(.purchase-meta,.receive-fields,.trade-item,.gaspos-password-row,fieldset,.flow-fields){
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;
+ width:100%;min-width:0;max-width:100%;
+}
+.app-shell form :is(.trade-item,.receive-fields,.purchase-meta)>*{grid-column:1/-1!important;min-width:0}
+.app-shell form .trade-item-head{display:none!important}
+.app-shell form .trade-item{padding:16px!important;margin:0 0 12px!important}
+.app-shell form .trade-item .trade-line-field>span{display:block!important}
+.app-shell form .trade-item .trade-remove{
+ position:static!important;inset:auto!important;justify-self:stretch!important;align-self:stretch!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;
+ min-height:38px!important;margin:0!important;
+}
+.app-shell form :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea){width:100%!important;max-width:100%!important;min-width:0!important}
+.app-shell form :is(.trade-actions,.product-actions,.supplier-actions,.customer-actions){
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ width:100%;gap:8px!important;grid-column:1/-1!important;margin-top:8px;
+}
+.app-shell form :is(.trade-actions,.product-actions,.supplier-actions,.customer-actions)>button{
+ width:100%!important;min-width:0!important;max-width:100%!important;flex:none!important;
+}
+.app-shell .trade-dialog form .gaspos-password-row{grid-template-columns:minmax(0,1fr)!important}
+.app-shell .trade-dialog form .gaspos-password-row #edit-show{width:100%!important;max-width:100%!important;min-width:0!important}
+.app-shell form .trade-exchange>span{order:0}
+.app-shell form .trade-exchange>input{order:1;align-self:flex-start}
+.app-shell .flow-advanced{margin:8px 0;padding:12px;border:1px solid #3c596b;border-radius:9px;min-width:0}
+.app-shell .flow-advanced>summary{cursor:pointer;color:#c7dfe8;font-size:12px;font-weight:650;line-height:1.5}
+.app-shell .flow-advanced[open]>summary{margin-bottom:14px}
+.app-shell form .flow-advanced>label{margin-top:12px!important}
+.app-shell .flow-panel>p{font-size:12px;line-height:1.6;color:#b3c9d4;margin:8px 0 16px}
+.app-shell .flow-panel h2{font-size:17px;margin:0}
+.app-shell form small{font-size:11px;font-weight:400;color:#a7c0ce;line-height:1.5}
+.app-shell .flow-status:not(:empty){padding:12px 14px;border:1px solid #398578;border-radius:9px;background:#153f39;color:#c8f7e9;line-height:1.5}
+.app-shell .trade-dialog canvas{display:block;max-width:100%;margin:12px 0}
+.app-shell .trade-dialog> .trade-actions{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.app-shell .trade-dialog> .trade-actions>button{width:100%}
+
+/* Login uses the same downward entry order, including the password visibility control. */
+#form{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+#form>label{margin:12px 0 2px}
+#form .password-wrap{display:grid;grid-template-columns:minmax(0,1fr);height:auto;overflow:hidden}
+#form .password-wrap .field-icon{display:none}
+#form .password-wrap input{width:100%;min-width:0;height:50px;padding:10px 12px}
+#form .password-wrap .toggle-password{width:100%;height:auto;min-height:38px;margin:0;padding:8px 12px;border-left:0;border-top:1px solid #304b65;white-space:normal}
+.app-shell .flow-invoice-total{display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid #446471;border-radius:9px;background:#16343e}
+.app-shell .flow-invoice-total span{font-size:12px;color:#b5d0dc}
+.app-shell .flow-invoice-total output{font-size:21px;font-weight:750;color:#e7fcf5}
+.app-shell .flow-faktur-reference{display:block;margin-top:5px;font-size:10px;color:#a8c6d3;overflow-wrap:anywhere}
+
+/* Role work queues and saved receipt evidence */
+.work-queue{display:grid;grid-template-columns:1fr;gap:12px}
+.work-queue button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px;text-align:left;background:#fff;border:1px solid #e5dce6;border-radius:12px;color:#342339}
+.work-queue strong{font-size:1.5rem}.work-queue small{color:#914980}
+.receipt-evidence{margin:12px 0;max-width:340px}.receipt-evidence summary{cursor:pointer}
+.receipt-preview{display:block;width:320px;max-width:100%;height:auto;background:#fff;border:1px solid #ddd}
