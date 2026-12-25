@@ -22,8 +22,18 @@ jobs:
           from pathlib import Path
           import json
           logo=Image.open('public/Champagne gold LPE monogram, transparent PNG.png').convert('RGBA')
-          alpha=logo.getchannel('A')
-          bbox=alpha.getbbox()
+          # Remove white/off-white pixels baked into the supplied logo image.
+          # Otherwise an opaque white square covers the navy icon background.
+          px=logo.load()
+          for y in range(logo.height):
+              for x in range(logo.width):
+                  red,green,blue,a=px[x,y]
+                  light=min(red,green,blue)
+                  if light>238 and max(red,green,blue)-light<20:
+                      px[x,y]=(red,green,blue,0)
+                  elif light>205 and max(red,green,blue)-light<24:
+                      px[x,y]=(red,green,blue,int(a*(238-light)/33))
+          bbox=logo.getchannel('A').getbbox()
           if bbox: logo=logo.crop(bbox)
           for size in (192,512):
               canvas=Image.new('RGBA',(size,size),'#142633')
@@ -37,11 +47,11 @@ jobs:
           manifest_path=Path('public/manifest.webmanifest')
           manifest=json.loads(manifest_path.read_text())
           for icon in manifest['icons']:
-              icon['src']=icon['src'].split('?')[0]+'?v=gaspos-navy-2'
+              icon['src']=icon['src'].split('?')[0]+'?v=gaspos-navy-4'
           manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
           page=Path('index.html')
-          text=page.read_text().replace('lpe-192.png?v=pwa-20261117','lpe-192.png?v=gaspos-navy-2')
-          text=text.replace('Champagne%20gold%20LPE%20monogram%2C%20transparent%20PNG.png?v=logo-20261117','icons/lpe-192.png?v=gaspos-navy-2')
+          text=page.read_text().replace('lpe-192.png?v=gaspos-navy-2','lpe-192.png?v=gaspos-navy-4')
+          text=text.replace('icons/lpe-192.png?v=gaspos-navy-2','icons/lpe-192.png?v=gaspos-navy-4')
           page.write_text(text)
           PY
       - name: Commit updated PWA icons
