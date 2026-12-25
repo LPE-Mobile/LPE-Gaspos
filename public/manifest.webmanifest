@@ -12,13 +12,13 @@
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "icons/lpe-192.png?v=gaspos-navy-3",
+      "src": "icons/lpe-192.png?v=gaspos-navy-4",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/lpe-512.png?v=gaspos-navy-3",
+      "src": "icons/lpe-512.png?v=gaspos-navy-4",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
