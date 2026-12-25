@@ -1,0 +1,52 @@
+name: Improve Gaspos PWA icon contrast
+on:
+  push:
+    paths:
+      - '.github/workflows/improve-pwa-icon.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  icons:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pillow
+      - name: Create high contrast icons from original gold LPE logo
+        run: |
+          python - <<'PY'
+          from PIL import Image,ImageOps,ImageDraw
+          from pathlib import Path
+          import json
+          logo=Image.open('public/Champagne gold LPE monogram, transparent PNG.png').convert('RGBA')
+          alpha=logo.getchannel('A')
+          bbox=alpha.getbbox()
+          if bbox: logo=logo.crop(bbox)
+          for size in (192,512):
+              canvas=Image.new('RGBA',(size,size),'#142633')
+              draw=ImageDraw.Draw(canvas)
+              draw.rounded_rectangle((0,0,size-1,size-1),radius=round(size*.19),fill='#142633')
+              margin=round(size*.13)
+              logo_copy=logo.copy()
+              logo_copy.thumbnail((size-2*margin,size-2*margin),Image.Resampling.LANCZOS)
+              canvas.alpha_composite(logo_copy,((size-logo_copy.width)//2,(size-logo_copy.height)//2))
+              canvas.convert('RGB').save(f'public/icons/lpe-{size}.png',optimize=True)
+          manifest_path=Path('public/manifest.webmanifest')
+          manifest=json.loads(manifest_path.read_text())
+          for icon in manifest['icons']:
+              icon['src']=icon['src'].split('?')[0]+'?v=gaspos-navy-2'
+          manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+          page=Path('index.html')
+          text=page.read_text().replace('lpe-192.png?v=pwa-20261117','lpe-192.png?v=gaspos-navy-2')
+          text=text.replace('Champagne%20gold%20LPE%20monogram%2C%20transparent%20PNG.png?v=logo-20261117','icons/lpe-192.png?v=gaspos-navy-2')
+          page.write_text(text)
+          PY
+      - name: Commit updated PWA icons
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/icons/lpe-192.png public/icons/lpe-512.png public/manifest.webmanifest index.html
+          git diff --cached --quiet || (git commit -m "Improve LPE Gaspos gold logo contrast on navy icon" && git push)
