@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Lingkar Perdana Energi",
-  "short_name": "LPE",
+  "name": "LPE Gaspos",
+  "short_name": "LPE Gaspos",
   "description": "Pencatatan stok dan distribusi tabung gas.",
   "lang": "id",
   "start_url": "./",
